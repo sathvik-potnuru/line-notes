@@ -1,0 +1,242 @@
+{
+  "name": "line-notes",
+  "displayName": "Line Notes",
+  "description": "Comment on lines, highlight lines and track how far you have read — without touching the source code. Everything is stored in a .linenotes folder inside your repository.",
+  "version": "0.1.0",
+  "publisher": "linenotes",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "comments",
+    "notes",
+    "highlight",
+    "code review",
+    "walkthrough",
+    "reading progress",
+    "annotations"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Line Notes stores its data in a .linenotes folder on disk, so it needs a local folder."
+    }
+  },
+  "contributes": {
+    "commands": [
+      { "command": "lineNotes.addComment", "title": "Add Comment", "category": "Line Notes", "icon": "$(comment)" },
+      { "command": "lineNotes.toggleHighlight", "title": "Toggle Highlight", "category": "Line Notes" },
+      { "command": "lineNotes.highlightWithColor", "title": "Highlight with Colour…", "category": "Line Notes" },
+      { "command": "lineNotes.removeHighlight", "title": "Remove Highlight", "category": "Line Notes" },
+      { "command": "lineNotes.markReadToHere", "title": "Mark Read Up To Here", "category": "Line Notes" },
+      { "command": "lineNotes.markFileRead", "title": "Mark Whole File Read", "category": "Line Notes" },
+      { "command": "lineNotes.clearReadMarker", "title": "Clear Read Marker", "category": "Line Notes" },
+      { "command": "lineNotes.goToReadMarker", "title": "Go to Read Marker", "category": "Line Notes" },
+      { "command": "lineNotes.nextAnnotation", "title": "Go to Next Annotation", "category": "Line Notes" },
+      { "command": "lineNotes.previousAnnotation", "title": "Go to Previous Annotation", "category": "Line Notes" },
+      { "command": "lineNotes.init", "title": "Initialise .linenotes Folder", "category": "Line Notes" },
+      { "command": "lineNotes.addToGitignore", "title": "Add .linenotes to .gitignore (Keep Notes Private)", "category": "Line Notes" },
+      { "command": "lineNotes.openNotesFile", "title": "Open Notes File for Current File", "category": "Line Notes" },
+      { "command": "lineNotes.refresh", "title": "Refresh", "category": "Line Notes", "icon": "$(refresh)" },
+      { "command": "lineNotes.revealLine", "title": "Reveal Line", "category": "Line Notes" },
+      { "command": "lineNotes.openThread", "title": "Open Comment Thread", "category": "Line Notes", "icon": "$(comment-discussion)" },
+      { "command": "lineNotes.replyToThread", "title": "Reply…", "category": "Line Notes", "icon": "$(reply)" },
+      { "command": "lineNotes.toggleResolved", "title": "Resolve / Reopen", "category": "Line Notes", "icon": "$(check)" },
+      { "command": "lineNotes.deleteThread", "title": "Delete Comment Thread", "category": "Line Notes", "icon": "$(trash)" },
+      { "command": "lineNotes.deleteHighlight", "title": "Remove Highlight", "category": "Line Notes", "icon": "$(trash)" },
+      { "command": "lineNotes.reattach", "title": "Re-attach to Current Line / Selection", "category": "Line Notes", "icon": "$(pin)" },
+      { "command": "lineNotes.comment.create", "title": "Add Comment", "category": "Line Notes" },
+      { "command": "lineNotes.comment.reply", "title": "Reply", "category": "Line Notes" },
+      { "command": "lineNotes.comment.edit", "title": "Edit", "category": "Line Notes", "icon": "$(edit)" },
+      { "command": "lineNotes.comment.save", "title": "Save", "category": "Line Notes" },
+      { "command": "lineNotes.comment.cancel", "title": "Cancel", "category": "Line Notes" },
+      { "command": "lineNotes.comment.delete", "title": "Delete Comment", "category": "Line Notes", "icon": "$(trash)" },
+      { "command": "lineNotes.thread.resolve", "title": "Resolve", "category": "Line Notes", "icon": "$(check)" },
+      { "command": "lineNotes.thread.reopen", "title": "Reopen", "category": "Line Notes", "icon": "$(debug-restart)" },
+      { "command": "lineNotes.thread.delete", "title": "Delete Thread", "category": "Line Notes", "icon": "$(trash)" }
+    ],
+    "keybindings": [
+      { "command": "lineNotes.addComment", "key": "ctrl+alt+c", "when": "editorTextFocus" },
+      { "command": "lineNotes.toggleHighlight", "key": "ctrl+alt+h", "when": "editorTextFocus" },
+      { "command": "lineNotes.markReadToHere", "key": "ctrl+alt+r", "when": "editorTextFocus" },
+      { "command": "lineNotes.nextAnnotation", "key": "ctrl+alt+n", "when": "editorTextFocus" },
+      { "command": "lineNotes.previousAnnotation", "key": "ctrl+alt+p", "when": "editorTextFocus" }
+    ],
+    "submenus": [
+      { "id": "lineNotes.editorMenu", "label": "Line Notes" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "submenu": "lineNotes.editorMenu", "group": "lineNotes@1", "when": "resourceScheme == file" }
+      ],
+      "lineNotes.editorMenu": [
+        { "command": "lineNotes.addComment", "group": "1_comment@1" },
+        { "command": "lineNotes.toggleHighlight", "group": "2_highlight@1" },
+        { "command": "lineNotes.highlightWithColor", "group": "2_highlight@2" },
+        { "command": "lineNotes.removeHighlight", "group": "2_highlight@3" },
+        { "command": "lineNotes.markReadToHere", "group": "3_read@1" },
+        { "command": "lineNotes.goToReadMarker", "group": "3_read@2" },
+        { "command": "lineNotes.clearReadMarker", "group": "3_read@3" }
+      ],
+      "commandPalette": [
+        { "command": "lineNotes.revealLine", "when": "false" },
+        { "command": "lineNotes.openThread", "when": "false" },
+        { "command": "lineNotes.replyToThread", "when": "false" },
+        { "command": "lineNotes.toggleResolved", "when": "false" },
+        { "command": "lineNotes.deleteThread", "when": "false" },
+        { "command": "lineNotes.deleteHighlight", "when": "false" },
+        { "command": "lineNotes.reattach", "when": "false" },
+        { "command": "lineNotes.comment.create", "when": "false" },
+        { "command": "lineNotes.comment.reply", "when": "false" },
+        { "command": "lineNotes.comment.edit", "when": "false" },
+        { "command": "lineNotes.comment.save", "when": "false" },
+        { "command": "lineNotes.comment.cancel", "when": "false" },
+        { "command": "lineNotes.comment.delete", "when": "false" },
+        { "command": "lineNotes.thread.resolve", "when": "false" },
+        { "command": "lineNotes.thread.reopen", "when": "false" },
+        { "command": "lineNotes.thread.delete", "when": "false" }
+      ],
+      "view/title": [
+        { "command": "lineNotes.refresh", "when": "view == lineNotes.currentFile || view == lineNotes.workspace", "group": "navigation" }
+      ],
+      "view/item/context": [
+        { "command": "lineNotes.toggleResolved", "when": "view =~ /^lineNotes\\./ && viewItem =~ /^comment/", "group": "inline@1" },
+        { "command": "lineNotes.deleteThread", "when": "view =~ /^lineNotes\\./ && viewItem =~ /^comment/", "group": "inline@2" },
+        { "command": "lineNotes.deleteHighlight", "when": "view =~ /^lineNotes\\./ && viewItem =~ /^highlight/", "group": "inline@1" },
+        { "command": "lineNotes.openThread", "when": "view =~ /^lineNotes\\./ && viewItem =~ /^comment/", "group": "1_open@1" },
+        { "command": "lineNotes.replyToThread", "when": "view =~ /^lineNotes\\./ && viewItem =~ /^comment/", "group": "1_open@2" },
+        { "command": "lineNotes.reattach", "when": "view =~ /^lineNotes\\./ && viewItem =~ /^(comment|highlight)/", "group": "2_move@1" }
+      ],
+      "comments/commentThread/title": [
+        { "command": "lineNotes.thread.resolve", "group": "navigation@1", "when": "commentController == lineNotes && commentThread =~ /unresolved/" },
+        { "command": "lineNotes.thread.reopen", "group": "navigation@1", "when": "commentController == lineNotes && commentThread =~ /^resolved/" },
+        { "command": "lineNotes.thread.delete", "group": "navigation@2", "when": "commentController == lineNotes && !commentThreadIsEmpty" }
+      ],
+      "comments/commentThread/context": [
+        { "command": "lineNotes.comment.create", "group": "inline", "when": "commentController == lineNotes && commentThreadIsEmpty" },
+        { "command": "lineNotes.comment.reply", "group": "inline", "when": "commentController == lineNotes && !commentThreadIsEmpty" }
+      ],
+      "comments/comment/title": [
+        { "command": "lineNotes.comment.edit", "group": "inline@1", "when": "commentController == lineNotes" },
+        { "command": "lineNotes.comment.delete", "group": "inline@2", "when": "commentController == lineNotes" }
+      ],
+      "comments/comment/context": [
+        { "command": "lineNotes.comment.cancel", "group": "inline@1", "when": "commentController == lineNotes" },
+        { "command": "lineNotes.comment.save", "group": "inline@2", "when": "commentController == lineNotes" }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "lineNotes", "title": "Line Notes", "icon": "media/activity-icon.svg" }
+      ]
+    },
+    "views": {
+      "lineNotes": [
+        { "id": "lineNotes.currentFile", "name": "Current File" },
+        { "id": "lineNotes.workspace", "name": "All Files", "visibility": "collapsed" }
+      ]
+    },
+    "configuration": {
+      "title": "Line Notes",
+      "properties": {
+        "lineNotes.highlight.defaultColor": {
+          "type": "string",
+          "enum": ["yellow", "green", "blue", "pink", "orange", "purple"],
+          "default": "yellow",
+          "description": "Colour used by Toggle Highlight."
+        },
+        "lineNotes.comments.inlinePreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a faint, shortened preview of a comment at the end of its line. Hover the line to read the whole thread."
+        },
+        "lineNotes.comments.inlinePreviewMaxLength": {
+          "type": "number",
+          "default": 60,
+          "minimum": 10,
+          "maximum": 300,
+          "description": "Maximum number of characters of a comment shown in the inline preview."
+        },
+        "lineNotes.read.dimReadLines": {
+          "type": "boolean",
+          "default": false,
+          "description": "Fade out the lines you have already read (everything above the read marker)."
+        },
+        "lineNotes.read.showMarkerLabel": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a \"read up to here\" label on the read-marker line."
+        },
+        "lineNotes.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the percentage of the current file you have read in the status bar."
+        },
+        "lineNotes.authorName": {
+          "type": "string",
+          "default": "",
+          "description": "Name recorded on comments you write. When empty, your git user.name is used, then your operating-system user name."
+        }
+      }
+    },
+    "colors": [
+      { "id": "lineNotes.yellowHighlightBackground", "description": "Background of lines highlighted in yellow.", "defaults": { "dark": "#FFEB3B40", "light": "#FFEB3B70", "highContrast": "#FFEB3B55", "highContrastLight": "#FFEB3B80" } },
+      { "id": "lineNotes.greenHighlightBackground", "description": "Background of lines highlighted in green.", "defaults": { "dark": "#66BB6A40", "light": "#66BB6A60", "highContrast": "#66BB6A55", "highContrastLight": "#66BB6A70" } },
+      { "id": "lineNotes.blueHighlightBackground", "description": "Background of lines highlighted in blue.", "defaults": { "dark": "#42A5F540", "light": "#42A5F555", "highContrast": "#42A5F555", "highContrastLight": "#42A5F566" } },
+      { "id": "lineNotes.pinkHighlightBackground", "description": "Background of lines highlighted in pink.", "defaults": { "dark": "#F0629240", "light": "#F0629255", "highContrast": "#F0629255", "highContrastLight": "#F0629266" } },
+      { "id": "lineNotes.orangeHighlightBackground", "description": "Background of lines highlighted in orange.", "defaults": { "dark": "#FFA72640", "light": "#FFA72666", "highContrast": "#FFA72655", "highContrastLight": "#FFA72677" } },
+      { "id": "lineNotes.purpleHighlightBackground", "description": "Background of lines highlighted in purple.", "defaults": { "dark": "#AB47BC45", "light": "#AB47BC50", "highContrast": "#AB47BC60", "highContrastLight": "#AB47BC60" } },
+      { "id": "lineNotes.yellowHighlightMarker", "description": "Solid yellow used for scrollbar marks and sidebar swatches.", "defaults": { "dark": "#FDD835", "light": "#F9A825", "highContrast": "#FFEB3B", "highContrastLight": "#F9A825" } },
+      { "id": "lineNotes.greenHighlightMarker", "description": "Solid green used for scrollbar marks and sidebar swatches.", "defaults": { "dark": "#66BB6A", "light": "#43A047", "highContrast": "#66BB6A", "highContrastLight": "#2E7D32" } },
+      { "id": "lineNotes.blueHighlightMarker", "description": "Solid blue used for scrollbar marks and sidebar swatches.", "defaults": { "dark": "#42A5F5", "light": "#1E88E5", "highContrast": "#42A5F5", "highContrastLight": "#1565C0" } },
+      { "id": "lineNotes.pinkHighlightMarker", "description": "Solid pink used for scrollbar marks and sidebar swatches.", "defaults": { "dark": "#F06292", "light": "#D81B60", "highContrast": "#F06292", "highContrastLight": "#AD1457" } },
+      { "id": "lineNotes.orangeHighlightMarker", "description": "Solid orange used for scrollbar marks and sidebar swatches.", "defaults": { "dark": "#FFA726", "light": "#FB8C00", "highContrast": "#FFA726", "highContrastLight": "#EF6C00" } },
+      { "id": "lineNotes.purpleHighlightMarker", "description": "Solid purple used for scrollbar marks and sidebar swatches.", "defaults": { "dark": "#BA68C8", "light": "#8E24AA", "highContrast": "#BA68C8", "highContrastLight": "#6A1B9A" } },
+      { "id": "lineNotes.readLineBorder", "description": "Dashed rule under the read-marker line, and its mark in the scrollbar.", "defaults": { "dark": "#4CAF50B0", "light": "#43A047B0", "highContrast": "#4CAF50", "highContrastLight": "#2E7D32" } },
+      { "id": "lineNotes.readMarkerForeground", "description": "Colour of the \"read up to here\" label.", "defaults": { "dark": "#81C784", "light": "#2E7D32", "highContrast": "#81C784", "highContrastLight": "#1B5E20" } },
+      { "id": "lineNotes.commentPreviewForeground", "description": "Colour of the faint comment preview shown at the end of a line.", "defaults": { "dark": "#9E9E9EB0", "light": "#757575C0", "highContrast": "#BDBDBD", "highContrastLight": "#424242" } }
+    ]
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src test",
+    "build": "node esbuild.mjs",
+    "build:prod": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "compile": "npm run check-types && npm run lint && npm run build",
+    "clean-tests": "node -e \"require('fs').rmSync('temp/out',{recursive:true,force:true})\"",
+    "compile-tests": "npm run clean-tests && tsc -p .",
+    "test:unit": "npm run compile-tests && mocha \"temp/out/test/unit/**/*.test.js\"",
+    "test:integration": "npm run build && npm run compile-tests && node scripts/prepare-test-workspace.mjs && node temp/out/test/runIntegration.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "vscode:prepublish": "npm run check-types && npm run build:prod",
+    "package": "node scripts/package.mjs",
+    "playground": "npm run build && node scripts/prepare-test-workspace.mjs playground --keep",
+    "screenshots": "npm run build && node scripts/capture-screenshots.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@types/mocha": "^10.0.9",
+    "@types/node": "^22.9.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.13.0",
+    "mocha": "^10.8.2",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.13.0"
+  }
+}

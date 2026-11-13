@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Everything temporary lives here: npm cache, downloaded VS Code test builds,
+# compiled tests, scratch workspaces, packaged .vsix files.
+temp/
+
+# Stray artefacts, in case a tool ignores the temp/ configuration
+.vscode-test/
+*.vsix
+*.tsbuildinfo

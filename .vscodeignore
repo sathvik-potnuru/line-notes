@@ -1,0 +1,19 @@
+# Everything not needed at runtime is left out of the packaged .vsix
+.vscode/**
+.vscode-test/**
+.vscode-test.mjs
+.npmrc
+.gitignore
+.linenotes/**
+src/**
+test/**
+scripts/**
+temp/**
+node_modules/**
+docs/*.md
+docs/images/*-light.png
+esbuild.mjs
+eslint.config.mjs
+tsconfig.json
+**/*.map
+**/*.ts
