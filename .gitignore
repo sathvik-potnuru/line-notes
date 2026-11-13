@@ -8,6 +8,9 @@ dist/
 # compiled tests, scratch workspaces, packaged .vsix files.
 temp/
 
+# Line Notes (private code-review notes made on this repository itself)
+.linenotes/
+
 # Stray artefacts, in case a tool ignores the temp/ configuration
 .vscode-test/
 *.vsix
